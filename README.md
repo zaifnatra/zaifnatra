@@ -13,25 +13,23 @@ SWE Intern @ Shopify. Student at Concordia University in Montréal.
 
 ### trails not taken
 
-> *46,891 lines this week. That's **937.8 km** — the longest trail network on Earth — a good chunk of it through Québec forest.*
-> *The trees aren't going anywhere.*
+> *3,880 lines this week. That's **77.6 km** — cliff-edge trails above the St. Lawrence with views that go on forever.*
+> *Instead, the IDE stayed open.*
 
 | | |
 |---|---|
-| trail | Trans Canada Trail (QC section) |
-| region | QC |
-| distance equivalent | 937.8 km |
-| trail elevation | 800 m |
+| trail | Sentier des Caps de Charlevoix |
+| region | Charlevoix, QC |
+| distance equivalent | 77.6 km |
+| trail elevation | 600 m |
 
 | Day | | Lines | km |
 |-----|---|-------|-----|
-| Wednesday | `█░░░░░░░░░░░░░░░░░` | 335 lines | 6.7 km |
-| Thursday  | `██████████████░░░░` | 21,006 lines | 420.1 km |
-| Friday    | `█░░░░░░░░░░░░░░░░░` | 178 lines | 3.6 km |
-| Saturday  | `█░░░░░░░░░░░░░░░░░` | 12 lines | 0.2 km |
-| Sunday    | `██████████████████` | 25,360 lines | 507.2 km |
+| Wednesday | `██████████░░░░░░░░` | 1,403 lines | 28.1 km |
+| Thursday  | `█░░░░░░░░░░░░░░░░░` | 23 lines | 0.5 km |
+| Friday    | `██████████████████` | 2,454 lines | 49.1 km |
 
-<sub>updated November 29, 2026 · 1 km = 50 lines · [how this works](scripts/update_hike.py)</sub>
+<sub>updated December 06, 2026 · 1 km = 50 lines · [how this works](scripts/update_hike.py)</sub>
 <!-- HIKE:END -->
 
 
