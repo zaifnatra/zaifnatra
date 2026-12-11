@@ -1,40 +1,29 @@
+### hey, I’m Zaif
 
----
-
-### hey, I'm Zaif
-
-SWE Intern @ Shopify. Student at Concordia University in Montréal.
-
-
----
+SWE Intern @ Shopify · Concordia University · Montréal
 
 <!-- HIKE:START -->
-<p align="center"><img src="assets/banner.svg" width="800" alt="trails not taken"/></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/trail-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/trail-light.svg">
+  <img src="assets/trail-light.svg" width="800" alt="The trail not taken. A weekly field note from the keyboard.">
+</picture>
 
-### trails not taken
+**77.6 km** of trails traded for **3,880 lines** this week.
 
-> *3,880 lines this week. That's **77.6 km** — cliff-edge trails above the St. Lawrence with views that go on forever.*
-> *Instead, the IDE stayed open.*
+Sentier des Caps de Charlevoix · Charlevoix, QC
 
-| | |
-|---|---|
-| trail | Sentier des Caps de Charlevoix |
-| region | Charlevoix, QC |
-| distance equivalent | 77.6 km |
-| trail elevation | 600 m |
+<details>
+<summary>This week, in numbers</summary>
 
-| Day | | Lines | km |
-|-----|---|-------|-----|
-| Wednesday | `██████████░░░░░░░░` | 1,403 lines | 28.1 km |
-| Thursday  | `█░░░░░░░░░░░░░░░░░` | 23 lines | 0.5 km |
-| Friday    | `██████████████████` | 2,454 lines | 49.1 km |
+| Day | Lines changed | Equivalent km |
+| :--- | ---: | ---: |
+| Wednesday | 1,403 | 28.1 |
+| Thursday | 23 | 0.5 |
+| Friday | 2,454 | 49.1 |
 
-<sub>updated December 06, 2026 · 1 km = 50 lines · [how this works](scripts/update_hike.py)</sub>
+A playful conversion: 50 lines changed = 1 km. These are additions + deletions, not distance hiked.
+
+<sub>Updated Dec 06, 2026 · Refreshes Sundays · [How it works](scripts/update_hike.py)</sub>
+</details>
 <!-- HIKE:END -->
-
-
----
-
-<div align="center">
-<sub>readme auto-updated by <a href=".github/workflows/update_hike.yml">github actions</a> every sunday</sub>
-</div>

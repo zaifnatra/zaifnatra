@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import json
+from html import escape
 import urllib.request
 import urllib.error
 from datetime import datetime, timedelta, timezone
@@ -16,8 +17,8 @@ from datetime import datetime, timedelta, timezone
 # ---------------------------------------------------------------------------
 # Config
 # ---------------------------------------------------------------------------
-GITHUB_TOKEN = os.environ["GH_TOKEN"]
-GITHUB_USERNAME = os.environ["GH_USERNAME"]
+GITHUB_TOKEN = os.environ.get("GH_TOKEN", "")
+GITHUB_USERNAME = os.environ.get("GH_USERNAME", "")
 README_PATH = os.path.join(os.path.dirname(__file__), "..", "README.md")
 LINES_PER_KM = 50
 
@@ -53,38 +54,6 @@ TRAILS = [
     (390, 560, "International Appalachian Trail (full)", "QC / NB / NL",          "from the end of the Appalachians in Québec to the Strait of Belle Isle",                  1268),
     (560, 9999,"Trans Canada Trail (QC section)",        "QC",                    "the longest trail network on Earth — a good chunk of it through Québec forest",            800),
 ]
-
-# Flavour copy — no emojis
-GRIND_LINES = [
-    "Instead, the IDE stayed open.",
-    "The terminal won.",
-    "Hiking boots: dry. Keyboard: worn.",
-    "Nature will have to wait.",
-    "No blisters. Just git blame.",
-    "The mountains can wait one more week.",
-    "Commit streak holding. Trail streak paused.",
-    "Elevation gained: 0 m. PRs merged: several.",
-    "The only peak climbed was the call stack.",
-    "The forest is still there. It's patient.",
-    "Somewhere a trail sign is collecting dew.",
-    "The trees aren't going anywhere.",
-]
-
-ON_TRAIL_LINES = [
-    "He's on the trails right now.",
-    "No commits. Probably somewhere in the Laurentians.",
-    "The boots are on. The laptop is not.",
-    "Gone hiking. Back Monday.",
-    "Out there earning the elevation.",
-    "Touch grass: status confirmed.",
-    "The forest won this week.",
-    "No lines written. Many steps taken.",
-]
-
-# ---------------------------------------------------------------------------
-# SVG forest banner — muted dark greens, pine silhouettes, no emojis
-# ---------------------------------------------------------------------------
-SVG_BANNER = '<p align="center"><img src="assets/banner.svg" width="800" alt="trails not taken"/></p>'
 
 # ---------------------------------------------------------------------------
 # GitHub API helpers
@@ -187,13 +156,6 @@ def pick_trail(km: float) -> dict:
     return {"name": name, "region": region, "desc": desc, "elev": elev}
 
 
-def pick_line(lines_list: list[str], seed_extra: str = "") -> str:
-    import hashlib
-    week_str = datetime.now(timezone.utc).strftime("%Y-%W") + seed_extra
-    idx = int(hashlib.md5(week_str.encode()).hexdigest(), 16) % len(lines_list)
-    return lines_list[idx]
-
-
 # ---------------------------------------------------------------------------
 # README rendering
 # ---------------------------------------------------------------------------
@@ -201,15 +163,11 @@ def pick_line(lines_list: list[str], seed_extra: str = "") -> str:
 def build_day_table(breakdown: list[tuple[str, int]]) -> str:
     if not breakdown:
         return ""
-    max_lines = max(lines for _, lines in breakdown)
-    rows = []
-    for day, lines in breakdown:
-        km = lines / LINES_PER_KM
-        bar_len = max(1, int((lines / max_lines) * 18))
-        bar = "█" * bar_len + "░" * (18 - bar_len)
-        rows.append(f"| {day:<9s} | `{bar}` | {lines:,} lines | {km:.1f} km |")
-    header = "| Day | | Lines | km |\n|-----|---|-------|-----|"
-    return header + "\n" + "\n".join(rows)
+    rows = [
+        f"| {day} | {lines:,} | {lines / LINES_PER_KM:.1f} |"
+        for day, lines in breakdown
+    ]
+    return "| Day | Lines changed | Equivalent km |\n| :--- | ---: | ---: |\n" + "\n".join(rows)
 
 
 def render_block(
@@ -218,40 +176,30 @@ def render_block(
     trail: dict,
     breakdown: list[tuple[str, int]],
 ) -> str:
-    updated = datetime.now(timezone.utc).strftime("%B %d, %Y")
-
-    if total_lines == 0:
-        on_trail_msg = pick_line(ON_TRAIL_LINES)
-        return f"""<!-- HIKE:START -->
-{SVG_BANNER}
-
-### trails not taken
-
-> *{on_trail_msg}*
-
-<sub>checked {updated} · 1 km = {LINES_PER_KM} lines · [how this works](scripts/update_hike.py)</sub>
-<!-- HIKE:END -->"""
-
-    grind_line = pick_line(GRIND_LINES, seed_extra=str(total_lines))
+    updated = datetime.now(timezone.utc).strftime("%b %d, %Y")
+    summary = (
+        f"**{km:,.1f} km** of trails traded for **{total_lines:,} lines** this week.\n\n"
+        f"{escape(trail['name'])} · {escape(trail['region'])}"
+        if total_lines else "A quiet week at the keyboard. A little room to wander."
+    )
     day_table = build_day_table(breakdown)
     table_section = f"\n{day_table}\n" if day_table else ""
-
     return f"""<!-- HIKE:START -->
-{SVG_BANNER}
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/trail-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/trail-light.svg">
+  <img src="assets/trail-light.svg" width="800" alt="The trail not taken. A weekly field note from the keyboard.">
+</picture>
 
-### trails not taken
+{summary}
 
-> *{total_lines:,} lines this week. That's **{km:.1f} km** — {trail['desc']}.*
-> *{grind_line}*
-
-| | |
-|---|---|
-| trail | {trail['name']} |
-| region | {trail['region']} |
-| distance equivalent | {km:.1f} km |
-| trail elevation | {trail['elev']:,} m |
+<details>
+<summary>This week, in numbers</summary>
 {table_section}
-<sub>updated {updated} · 1 km = {LINES_PER_KM} lines · [how this works](scripts/update_hike.py)</sub>
+A playful conversion: {LINES_PER_KM} lines changed = 1 km. These are additions + deletions, not distance hiked.
+
+<sub>Updated {updated} · Refreshes Sundays · [How it works](scripts/update_hike.py)</sub>
+</details>
 <!-- HIKE:END -->"""
 
 
@@ -280,6 +228,9 @@ def update_readme(block: str) -> None:
 # ---------------------------------------------------------------------------
 
 def main():
+    if not GITHUB_TOKEN or not GITHUB_USERNAME:
+        sys.exit("Set GH_TOKEN and GH_USERNAME before fetching GitHub activity.")
+
     print(f"Fetching repos for @{GITHUB_USERNAME}...")
     repos = get_repos()
     print(f"Found {len(repos)} repos.")
