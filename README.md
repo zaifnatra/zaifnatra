@@ -9,21 +9,23 @@ SWE Intern @ Shopify · Concordia University · Montréal
   <img src="assets/trail-light.svg" width="800" alt="The trail not taken. A weekly field note from the keyboard.">
 </picture>
 
-**77.6 km** of trails traded for **3,880 lines** this week.
+**321.0 km** of trails traded for **16,051 lines** this week.
 
-Sentier des Caps de Charlevoix · Charlevoix, QC
+Sentier national du Québec (central) · QC
 
 <details>
 <summary>This week, in numbers</summary>
 
 | Day | Lines changed | Equivalent km |
 | :--- | ---: | ---: |
-| Wednesday | 1,403 | 28.1 |
-| Thursday | 23 | 0.5 |
-| Friday | 2,454 | 49.1 |
+| Monday | 2,986 | 59.7 |
+| Wednesday | 521 | 10.4 |
+| Friday | 673 | 13.5 |
+| Saturday | 10,550 | 211.0 |
+| Sunday | 869 | 17.4 |
 
 A playful conversion: 50 lines changed = 1 km. These are additions + deletions, not distance hiked.
 
-<sub>Updated Dec 06, 2026 · Refreshes Sundays · [How it works](scripts/update_hike.py)</sub>
+<sub>Updated Dec 13, 2026 · Refreshes Sundays · [How it works](scripts/update_hike.py)</sub>
 </details>
 <!-- HIKE:END -->
