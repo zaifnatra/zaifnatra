@@ -29,3 +29,5 @@ A playful conversion: 50 lines changed = 1 km. These are additions + deletions, 
 <sub>Updated Dec 13, 2026 · Refreshes Sundays · [How it works](scripts/update_hike.py)</sub>
 </details>
 <!-- HIKE:END -->
+
+![Profile views](https://komarev.com/ghpvc/?username=zaifnatra&label=profile+views&color=536f3d&style=flat)
