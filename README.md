@@ -3,11 +3,10 @@
 SWE Intern @ Shopify · Concordia University · Montréal
 
 <!-- HIKE:START -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/trail-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/trail-light.svg">
-  <img src="assets/trail-light.svg" width="800" alt="The trail not taken. A weekly field note from the keyboard.">
-</picture>
+<p>
+  <img src="assets/trail-light.svg#gh-light-mode-only" width="800" alt="The trail not taken. A weekly field note from the keyboard.">
+  <img src="assets/trail-dark.svg#gh-dark-mode-only" width="800" alt="The trail not taken. A weekly field note from the keyboard.">
+</p>
 
 **321.0 km** of trails traded for **16,051 lines** this week.
 
