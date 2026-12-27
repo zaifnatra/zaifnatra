@@ -8,7 +8,7 @@ SWE Intern @ Shopify · Concordia University · Montréal
   <img src="assets/trail-dark.svg#gh-dark-mode-only" width="800" alt="The trail not taken. A weekly field note from the keyboard.">
 </p>
 
-**2,285.1 km** of trails traded for **114,255 lines** this week.
+**1,516.7 km** of trails traded for **75,834 lines** this week.
 
 Trans Canada Trail (QC section) · QC
 
@@ -17,14 +17,16 @@ Trans Canada Trail (QC section) · QC
 
 | Day | Lines changed | Equivalent km |
 | :--- | ---: | ---: |
-| Monday | 390 | 7.8 |
-| Tuesday | 75,005 | 1500.1 |
-| Wednesday | 4,464 | 89.3 |
-| Thursday | 103,385 | 2067.7 |
+| Monday | 1,034 | 20.7 |
+| Tuesday | 24 | 0.5 |
+| Wednesday | 6,013 | 120.3 |
+| Thursday | 65,030 | 1300.6 |
+| Saturday | 1,656 | 33.1 |
+| Sunday | 925 | 18.5 |
 
 A playful conversion: 50 lines changed = 1 km. These are additions + deletions, not distance hiked.
 
-<sub>Updated Dec 20, 2026 · Refreshes Sundays · [How it works](scripts/update_hike.py)</sub>
+<sub>Updated Dec 27, 2026 · Refreshes Sundays · [How it works](scripts/update_hike.py)</sub>
 </details>
 <!-- HIKE:END -->
 
