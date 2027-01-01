@@ -1,6 +1,6 @@
 ### hey, I’m Zaif
 
-SWE Intern @ Shopify · Concordia University · Montréal
+Prev. @ Shopify, Meta x MLH, Bombardier Aerospace · Concordia University · Montréal
 
 <!-- HIKE:START -->
 <p>
